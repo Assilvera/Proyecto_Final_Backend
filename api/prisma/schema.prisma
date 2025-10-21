@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum Difficulty {
+  Easy
+  Medium
+  Hard
+}
+
+enum Status {
+  draft
+  published
+  archived
+}
+
+model User {
+  id           String  @id @default(uuid())
+  email        String  @unique
+  passwordHash String
+  role         Role    @default(STUDENT)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Challenge {
+  id           String   @id @default(uuid())
+  title        String
+  description  String
+  difficulty   Difficulty
+  tags         String[]
+  timeLimit    Int
+  memoryLimit  Int
+  status       Status   @default(draft)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

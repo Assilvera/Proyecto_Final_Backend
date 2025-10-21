@@ -1,0 +1,11 @@
+{
+  "name": "worker-stub",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "ioredis": "^5.3.2"
+  }
+}
